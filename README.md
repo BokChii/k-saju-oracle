@@ -24,10 +24,11 @@
 ## 파일 구조
 
 ```
-index.html    페이지 마크업 (KR/EN data-i18n)
+index.html    페이지 마크업 (KR/EN data-i18n · OG 메타)
 styles.css    다크 미스틱 골드 테마 · 반응형
 app.js        사주 계산 · 렌더링 · i18n · 캔버스 공유 카드
 favicon.svg   파비콘
+og-image.png  SNS 공유 미리보기 이미지 (1200×630)
 ```
 
 ## 커스터마이즈
