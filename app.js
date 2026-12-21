@@ -253,7 +253,7 @@
       heroSub: 'Enter your birth date once to see your Yin-Yang & Five Elements balance, Day Master and zodiac personality, 2026·2027 keywords and today\'s luck — a free, playful take on the traditional Korean Four Pillars (Saju).',
       badge1: 'Five Elements balance', badge2: 'Day Master & zodiac', badge3: '2026·2027 keywords', badge4: "Today's luck",
       lblDate: 'Birth date (Solar)', lblTime: 'Birth time (KST)', lblUnknown: 'Time unknown', lblGender: 'Gender',
-      optFemale: 'Female', optMale: 'Male', optNone: 'Prefer not to say',
+      optFemale: 'Female', optMale: 'Male', optNone: 'Private',
       btnReveal: 'Reveal My Oracle',
       formNote: 'Nothing is sent to a server — everything is calculated inside your browser.',
       errDate: 'Please choose your birth date first.',
@@ -850,7 +850,7 @@
       ctx.fillText(String(yr), x + 26, y + 58);
       ctx.fillStyle = '#b79c66'; ctx.font = `500 19px ${SANS}`;
       const ganji = lang === 'ko' ? `${meta.ganjiKo}년 · ${meta.animalKo}의 해` : `${meta.roman} · ${meta.animalEn}`;
-      ctx.fillText(ganji, x + 134, y + 56);
+      ctx.fillText(ganji, x + 146, y + 56);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#e7c873'; ctx.font = `700 36px ${SERIF}`;
       ctx.fillText(String(f.score), x + w - 60, y + 58);
@@ -869,8 +869,8 @@
         ctx.fillStyle = '#f4dea6'; ctx.fillText(kwTxt, cx + 12, cy + 21);
         cx += tw + 8;
       });
-      ctx.fillStyle = '#d9d4c6'; ctx.font = `400 19px ${SANS}`;
-      wrapText(ctx, desc, x + 26, y + 142, w - 52, 27, 3);
+      ctx.fillStyle = '#d9d4c6'; ctx.font = `400 18px ${SANS}`;
+      wrapText(ctx, desc, x + 26, y + 138, w - 52, 25, 4);
       // score track
       const tx = x + 26, ty = y + h - 26, tw2 = w - 52;
       roundRect(ctx, tx, ty, tw2, 6, 3); ctx.fillStyle = 'rgba(255,255,255,0.1)'; ctx.fill();
