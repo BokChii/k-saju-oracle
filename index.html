@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>K-Saju Oracle — 2026·2027 신년 사주·오행 오라클</title>
+<meta name="description" content="생년월일 하나로 음양오행 밸런스, 일간·띠 성격, 2026·2027 신년 키워드, 오늘의 행운까지 — 한국 전통 사주를 현대적으로 즐기는 무료 K-Saju 오라클 (KR/EN).">
+<meta property="og:title" content="K-Saju Oracle — 2026·2027 신년 사주·오행 오라클">
+<meta property="og:description" content="Free K-Saju & Five Elements oracle — discover your element balance, 2026·2027 keywords and today's luck. 한국어/English.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://bokchii.github.io/k-saju-oracle/">
+<meta name="theme-color" content="#070a12">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@600;800&family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="bg-glow" aria-hidden="true"></div>
+
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <a class="brand" href="./" aria-label="K-Saju Oracle">
+      <span class="brand-mark" aria-hidden="true">☯</span>
+      <span class="brand-name">K-Saju <em>Oracle</em></span>
+    </a>
+    <div class="lang-toggle" role="group" aria-label="Language / 언어">
+      <button type="button" class="lang-btn" data-lang="ko">KO</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow" data-i18n="heroEyebrow">2026 · 2027 NEW YEAR ORACLE</p>
+    <h1 data-i18n="heroTitle">2026·2027 신년 사주·오행 오라클</h1>
+    <p class="lede" data-i18n="heroSub">생년월일 하나로 나의 음양오행 밸런스와 일간·띠 성격, 2026·2027 신년 키워드, 오늘의 행운까지 한 번에 확인해 보세요. 한국 전통 사주(四柱)를 누구나 즐길 수 있게 풀어낸 무료 도구입니다.</p>
+    <div class="hero-badges">
+      <span data-i18n="badge1">음양오행 밸런스</span>
+      <span data-i18n="badge2">일간·띠 성격</span>
+      <span data-i18n="badge3">신년 키워드</span>
+      <span data-i18n="badge4">오늘의 행운</span>
+    </div>
+  </section>
+
+  <section class="card form-card" aria-labelledby="form-title">
+    <form id="saju-form" novalidate>
+      <div class="form-grid">
+        <div class="field">
+          <label class="field-label" for="birthdate" data-i18n="lblDate">생년월일 (양력)</label>
+          <input type="date" id="birthdate" name="birthdate" min="1900-01-01" required>
+        </div>
+        <div class="field">
+          <label class="field-label" for="birthtime" data-i18n="lblTime">출생 시간 (KST)</label>
+          <input type="time" id="birthtime" name="birthtime">
+          <label class="check-label" for="time-unknown">
+            <input type="checkbox" id="time-unknown">
+            <span data-i18n="lblUnknown">시간 모름</span>
+          </label>
+        </div>
+        <div class="field">
+          <span class="field-label" id="gender-label" data-i18n="lblGender">성별</span>
+          <div class="seg" role="radiogroup" aria-labelledby="gender-label">
+            <label class="seg-opt"><input type="radio" name="gender" value="female" checked><span data-i18n="optFemale">여성</span></label>
+            <label class="seg-opt"><input type="radio" name="gender" value="male"><span data-i18n="optMale">남성</span></label>
+            <label class="seg-opt"><input type="radio" name="gender" value="none"><span data-i18n="optNone">밝히지 않음</span></label>
+          </div>
+        </div>
+      </div>
+      <p class="form-error" id="form-error" role="alert" hidden></p>
+      <button type="submit" class="btn btn-primary btn-submit">
+        <span data-i18n="btnReveal">내 사주 보기</span>
+        <span aria-hidden="true">✦</span>
+      </button>
+      <p class="form-note" data-i18n="formNote">입력한 정보는 서버로 전송되지 않고 이 브라우저 안에서만 계산돼요.</p>
+    </form>
+  </section>
+
+  <section id="result" class="result" hidden aria-live="polite"></section>
+
+  <details class="card glossary">
+    <summary data-i18n="glossaryTitle">K-Saju 용어 한눈에 보기 · K-Saju glossary</summary>
+    <dl>
+      <div><dt data-i18n="g1t">사주(四柱)란?</dt><dd data-i18n="g1d">태어난 연·월·일·시를 각각 천간과 지지의 두 글자(기둥)로 바꾼 여덟 글자예요. 이 여덟 글자의 음양오행 균형으로 타고난 성향과 흐름을 읽습니다.</dd></div>
+      <div><dt data-i18n="g2t">일간(Day Master)</dt><dd data-i18n="g2d">태어난 날의 천간 한 글자로, 사주의 주인공이에요. 나의 타고난 성향을 대표합니다.</dd></div>
+      <div><dt data-i18n="g3t">오행(Five Elements)</dt><dd data-i18n="g3d">목(木)·화(火)·토(土)·금(金)·수(水) 다섯 기운. 서로 돕고(상생) 제어하며(상극) 균형을 이뤄요.</dd></div>
+      <div><dt data-i18n="g4t">간지(干支)와 띠</dt><dd data-i18n="g4d">10개의 천간(갑·을·병…)과 12개의 지지(자·축·인… = 쥐·소·호랑이…)가 짝을 이뤄 60갑자를 만듭니다.</dd></div>
+      <div><dt data-i18n="g5t">신년 키워드</dt><dd data-i18n="g5d">2026년 병오(丙午)는 붉은 말의 해, 2027년 정미(丁未)는 붉은 양의 해. 일간 오행과의 관계에서 그 해의 키워드를 뽑았어요.</dd></div>
+      <div><dt data-i18n="g6t">안내</dt><dd data-i18n="g6d">이 결과는 전통 명리학 계산 방식을 바탕으로 한 오락·자기성찰용 콘텐츠이며, 의학·투자·법률 등 전문적 판단의 근거가 아닙니다.</dd></div>
+    </dl>
+  </details>
+
+  <section class="card support-card" id="support">
+    <div>
+      <p class="eyebrow" data-i18n="supportEyebrow">SUPPORT</p>
+      <h2 data-i18n="supportTitle">이 도구가 도움이 되었다면 ☕</h2>
+      <p data-i18n="supportDesc">K-Saju Oracle은 광고 없이 0원으로 운영되는 무료 도구예요. 커피 한 잔으로 응원해 주시면 더 많은 무료 오라클을 만드는 데 큰 힘이 됩니다.</p>
+    </div>
+    <a class="btn support-btn is-placeholder" id="support-link" href="#" aria-disabled="true">후원 링크 준비 중</a>
+  </section>
+</main>
+
+<footer class="footer">
+  <div class="wrap">
+    <p data-i18n="footerLine">K-Saju Oracle · 오락과 자기성찰을 위한 무료 도구이며, 전문 상담을 대신하지 않습니다.</p>
+    <p class="footer-links"><a href="https://github.com/BokChii/k-saju-oracle" target="_blank" rel="noopener">GitHub</a> · <a href="./" data-i18n="footerHome">처음으로</a></p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
