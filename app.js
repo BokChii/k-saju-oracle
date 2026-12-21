@@ -848,8 +848,12 @@
       ctx.textAlign = 'left';
       ctx.fillStyle = '#fbf4e2'; ctx.font = `700 44px ${SERIF}`;
       ctx.fillText(String(yr), x + 26, y + 58);
-      ctx.fillStyle = '#b79c66'; ctx.font = `500 19px ${SANS}`;
+      ctx.fillStyle = '#b79c66';
       const ganji = lang === 'ko' ? `${meta.ganjiKo}년 · ${meta.animalKo}의 해` : `${meta.roman} · ${meta.animalEn}`;
+      let gSize = 19;
+      const gMax = (x + w - 108) - (x + 146);
+      ctx.font = `500 ${gSize}px ${SANS}`;
+      while (gSize > 12 && ctx.measureText(ganji).width > gMax) { gSize--; ctx.font = `500 ${gSize}px ${SANS}`; }
       ctx.fillText(ganji, x + 146, y + 56);
       ctx.textAlign = 'right';
       ctx.fillStyle = '#e7c873'; ctx.font = `700 36px ${SERIF}`;
